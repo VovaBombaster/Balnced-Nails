@@ -22,7 +22,8 @@ namespace NailBalance
 
         public void Drive(float elapsed)
         {
-            if (!joint) joint = GetComponent<HingeJoint2D>();
+            if(!joint)
+                joint = GetComponent<HingeJoint2D>();
             JointMotor2D motor = joint.motor;
             motor.motorSpeed = Mathf.Cos(elapsed * Mathf.PI * 2f / period) * speed;
             joint.motor = motor;

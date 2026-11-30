@@ -41,22 +41,23 @@ namespace NailBalance
         public void Refresh()
         {
             PuzzleDefinition puzzle = game.CurrentPuzzle;
-            if (!puzzle) return;
+            if(!puzzle)
+                return;
             levelLabel.text = $"УРОВЕНЬ {game.LevelIndex + 1}";
             taskLabel.text = $"Задача {game.TaskIndex + 1} / 4";
             nailsLabel.text = (puzzle.nails.Length - game.DroppedCount).ToString();
             timeLabel.text = $"{Mathf.CeilToInt(game.RemainingTime)} с · II";
             timeLabel.color = game.RemainingTime <= 10 ? new Color(0.8f, 0.24f, 0.24f) : Ink;
-            scoreLabel.text = $"{game.Score} очков";
             stabilityFill.fillAmount = game.StableTime / 3f;
             statusLabel.text = game.DroppedCount == puzzle.nails.Length
                 ? (game.StableTime > 0 ? $"Держится!  {game.StableTime:0.0} / 3 с" : "Ждём равновесия…")
                 : puzzle.hint;
-            for (int i = 0; i < taskDots.Length; i++)
+            for(int i = 0; i < taskDots.Length; i++)
                 taskDots[i].color = i <= game.TaskIndex ? puzzle.supportColor : new Color(0.80f, 0.84f, 0.85f);
             bool canControl = game.CanControl;
             angleSlider.interactable = dropButton.interactable = canControl;
-            if (rotateButton) rotateButton.interactable = canControl;
+            if(rotateButton)
+                rotateButton.interactable = canControl;
             float angle = game.HeldNail ? Mathf.DeltaAngle(0, game.HeldNail.transform.eulerAngles.z) : 0;
             angleSlider.SetValueWithoutNotify(angle);
             angleLabel.text = $"ТОЧНЫЙ УГОЛ   {Mathf.RoundToInt(angle)}°";
@@ -66,20 +67,13 @@ namespace NailBalance
 
         public void RefreshProgress()
         {
-            menuScore.text = $"Всего очков: {game.Score}";
-            for (int level = 0; level < 2; level++)
+            for(int i = 0; i < taskButtons.Length; i++)
             {
-                int total = 0;
-                for (int task = 0; task < 4; task++) total += game.TaskScores[level * 4 + task];
-                levelScoreLabels[level].text = $"{total} очков";
-            }
-            for (int i = 0; i < taskButtons.Length; i++)
-            {
-                bool completed = game.TaskScores[i] > 0;
+                bool completed = game.CompletedTasks[i];
                 taskButtons[i].interactable = i <= game.NextTask;
                 taskButtons[i].image.color = completed ? new Color(0.67f, 0.83f, 0.57f)
                     : i == game.NextTask ? new Color(0.98f, 0.89f, 0.56f) : new Color(0.88f, 0.88f, 0.86f);
-                taskButtonLabels[i].text = $"Задача {i % 4 + 1}\n" + (completed ? $"{game.TaskScores[i]} очков" : i == game.NextTask ? "Играть" : "Закрыто");
+                taskButtonLabels[i].text = $"Задача {i % 4 + 1}\n" + (completed ? "Пройдено" : i == game.NextTask ? "Играть" : "Закрыто");
             }
         }
     }

@@ -33,11 +33,12 @@ namespace NailBalance
         public bool TouchesSupport(Transform support, HashSet<Rigidbody2D> supported)
         {
             int count = Body.GetContacts(contacts);
-            for (int i = 0; i < count; i++)
+            for(int i = 0; i < count; i++)
             {
                 Collider2D other = contacts[i].collider;
-                if (other.attachedRigidbody == Body) other = contacts[i].otherCollider;
-                if (other.transform.IsChildOf(support) || supported.Contains(other.attachedRigidbody))
+                if(other.attachedRigidbody == Body)
+                    other = contacts[i].otherCollider;
+                if(other.transform.IsChildOf(support) || supported.Contains(other.attachedRigidbody))
                     return true;
             }
             return false;
