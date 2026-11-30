@@ -5,7 +5,7 @@ namespace NailBalance
 {
     public class GameUI : MonoBehaviour
     {
-        public enum ScreenKind { Menu, LevelSelect, Game, Tutorial, Pause, Failure, Success, LevelComplete, Complete }
+        public enum ScreenKind { Menu, LevelSelect, Game, Tutorial, Failure, Success, LevelComplete, Complete }
         [Header("Saved screen objects")]
         public GameObject menu, hud, tutorial, pause, failure, success, levelComplete, complete;
         public GameObject levelSelect;
@@ -23,7 +23,6 @@ namespace NailBalance
         [Header("Results")]
         public Text failureReason, successScore, levelScore, finalScore;
         public GameController game;
-        static readonly Color Ink = new Color(0.13f, 0.23f, 0.29f);
 
         public void Show(ScreenKind screen)
         {
@@ -31,7 +30,8 @@ namespace NailBalance
             hud.SetActive(screen != ScreenKind.Menu && screen != ScreenKind.LevelSelect);
             levelSelect.SetActive(screen == ScreenKind.LevelSelect);
             tutorial.SetActive(screen == ScreenKind.Tutorial);
-            pause.SetActive(screen == ScreenKind.Pause);
+            if (pause)
+                pause.SetActive(false);
             failure.SetActive(screen == ScreenKind.Failure);
             success.SetActive(screen == ScreenKind.Success);
             levelComplete.SetActive(screen == ScreenKind.LevelComplete);
@@ -41,22 +41,20 @@ namespace NailBalance
         public void Refresh()
         {
             PuzzleDefinition puzzle = game.CurrentPuzzle;
-            if(!puzzle)
+            if (!puzzle)
                 return;
             levelLabel.text = $"УРОВЕНЬ {game.LevelIndex + 1}";
             taskLabel.text = $"Задача {game.TaskIndex + 1} / 4";
             nailsLabel.text = (puzzle.nails.Length - game.DroppedCount).ToString();
-            timeLabel.text = $"{Mathf.CeilToInt(game.RemainingTime)} с · II";
-            timeLabel.color = game.RemainingTime <= 10 ? new Color(0.8f, 0.24f, 0.24f) : Ink;
             stabilityFill.fillAmount = game.StableTime / 3f;
             statusLabel.text = game.DroppedCount == puzzle.nails.Length
                 ? (game.StableTime > 0 ? $"Держится!  {game.StableTime:0.0} / 3 с" : "Ждём равновесия…")
                 : puzzle.hint;
-            for(int i = 0; i < taskDots.Length; i++)
+            for (int i = 0; i < taskDots.Length; i++)
                 taskDots[i].color = i <= game.TaskIndex ? puzzle.supportColor : new Color(0.80f, 0.84f, 0.85f);
             bool canControl = game.CanControl;
             angleSlider.interactable = dropButton.interactable = canControl;
-            if(rotateButton)
+            if (rotateButton)
                 rotateButton.interactable = canControl;
             float angle = game.HeldNail ? Mathf.DeltaAngle(0, game.HeldNail.transform.eulerAngles.z) : 0;
             angleSlider.SetValueWithoutNotify(angle);
@@ -67,7 +65,7 @@ namespace NailBalance
 
         public void RefreshProgress()
         {
-            for(int i = 0; i < taskButtons.Length; i++)
+            for (int i = 0; i < taskButtons.Length; i++)
             {
                 bool completed = game.CompletedTasks[i];
                 taskButtons[i].interactable = i <= game.NextTask;

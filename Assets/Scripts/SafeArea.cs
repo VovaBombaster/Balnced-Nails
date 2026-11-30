@@ -11,7 +11,7 @@ namespace NailBalance
         {
             Rect area = Screen.safeArea;
             Vector2Int size = new Vector2Int(Screen.width, Screen.height);
-            if(area == lastArea && size == lastSize)
+            if (area == lastArea && size == lastSize)
                 return;
             lastArea = area;
             lastSize = size;

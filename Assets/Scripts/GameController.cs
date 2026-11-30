@@ -11,7 +11,7 @@ namespace NailBalance
             public string title;
             public PuzzleDefinition[] tasks;
         }
-        public enum Phase { Menu, LevelSelect, Playing, Tutorial, Paused, Success, Failure, LevelComplete, Complete }
+        public enum Phase { Menu, LevelSelect, Playing, Tutorial, Success, Failure, LevelComplete, Complete }
         [Header("Two levels, four tasks each")]
         public Level[] levels;
         [Header("Scene and prefab references")]
@@ -31,10 +31,9 @@ namespace NailBalance
         public bool[] CompletedTasks { get; private set; } = new bool[8];
         public int NextTask
         {
-            get { for(int i = 0; i < CompletedTasks.Length; i++) if(!CompletedTasks[i]) return i; return 8; }
+            get { for (int i = 0; i < CompletedTasks.Length; i++) if (!CompletedTasks[i]) return i; return 8; }
         }
         public int DroppedCount => dropped.Count;
-        public float RemainingTime { get; private set; }
         public float StableTime { get; private set; }
         public NailPiece HeldNail { get; private set; }
         public PuzzleDefinition CurrentPuzzle => levels[LevelIndex].tasks[TaskIndex];
@@ -60,18 +59,18 @@ namespace NailBalance
 
         public void LoadProgress()
         {
-            for(int i = 0; i < CompletedTasks.Length; i++)
+            for (int i = 0; i < CompletedTasks.Length; i++)
                 CompletedTasks[i] = PlayerPrefs.GetInt("NailBalance.Completed." + i, 0) == 1;
         }
 
         public void SelectTask(int index)
         {
-            if(index < 0 || index >= 8 || index > NextTask)
+            if (index < 0 || index >= 8 || index > NextTask)
                 return;
             LevelIndex = index / 4;
             TaskIndex = index % 4;
             LoadTask();
-            if(PlayerPrefs.GetInt("NailBalance.TutorialSeen", 0) == 0)
+            if (PlayerPrefs.GetInt("NailBalance.TutorialSeen", 0) == 0)
                 OpenTutorial();
         }
 
@@ -96,10 +95,9 @@ namespace NailBalance
             gameCamera.backgroundColor = puzzle.background;
             support = Instantiate(puzzle.supportPrefab, supportPoint.position, Quaternion.identity, playfield).transform;
             support.localScale = new Vector3(puzzle.supportWidth, 1, 1);
-            foreach(SpriteRenderer sprite in support.GetComponentsInChildren<SpriteRenderer>())
-                if(sprite.gameObject.name != "Pivot")
+            foreach (SpriteRenderer sprite in support.GetComponentsInChildren<SpriteRenderer>())
+                if (sprite.gameObject.name != "Pivot")
                     sprite.color = puzzle.supportColor;
-            RemainingTime = puzzle.timeLimit;
             StableTime = spawnDelay = 0;
             State = Phase.Playing;
             Time.timeScale = 1;
@@ -116,7 +114,7 @@ namespace NailBalance
 
         public void MoveNail(float x)
         {
-            if(!CanControl)
+            if (!CanControl)
                 return;
             float visibleLimit = gameCamera.orthographicSize * gameCamera.aspect - 1.6f;
             float limit = Mathf.Min(horizontalLimit, Mathf.Max(0.5f, visibleLimit));
@@ -127,15 +125,14 @@ namespace NailBalance
 
         public void SetAngle(float angle)
         {
-            if(CanControl)
+            if (CanControl)
                 HeldNail.transform.rotation = Quaternion.Euler(0, 0, angle);
         }
-        public void RotateNail() { if(CanControl) SetAngle(HeldNail.transform.eulerAngles.z + 90); }
+        public void RotateNail() { if (CanControl) SetAngle(HeldNail.transform.eulerAngles.z + 90); }
 
         public void DropNail()
         {
-            if(!CanControl)
-                return;
+            if (!CanControl) return;
             HeldNail.Release();
             dropped.Add(HeldNail);
             HeldNail = null;
@@ -145,24 +142,24 @@ namespace NailBalance
 
         void Update()
         {
-            if(State == Phase.Success)
+            if (State == Phase.Success)
             {
                 resultDelay -= Time.unscaledDeltaTime;
                 ui.nextButton.interactable = resultDelay <= 0;
                 return;
             }
-            if(State != Phase.Playing)
+            if (State != Phase.Playing)
                 return;
-            RemainingTime = Mathf.Max(0, RemainingTime - Time.deltaTime);
-            foreach(NailPiece nail in dropped)
-                if(nail.transform.position.y < fallLine)
-                { Lose("Гвоздь упал с опоры."); return; }
-            if(RemainingTime <= 0)
-            { Lose("Время вышло. Попробуем ещё раз?"); return; }
-            if(!HeldNail && dropped.Count < CurrentPuzzle.nails.Length)
+            foreach (NailPiece nail in dropped)
+                if (nail.transform.position.y < fallLine)
+                {
+                    Lose("Гвоздь упал с опоры.");
+                    return;
+                }
+            if (!HeldNail && dropped.Count < CurrentPuzzle.nails.Length)
             {
                 spawnDelay -= Time.deltaTime;
-                if(spawnDelay <= 0)
+                if (spawnDelay <= 0)
                     SpawnNail();
             }
             ui.Refresh();
@@ -170,31 +167,31 @@ namespace NailBalance
 
         void FixedUpdate()
         {
-            if(State != Phase.Playing || dropped.Count != CurrentPuzzle.nails.Length)
+            if (State != Phase.Playing || dropped.Count != CurrentPuzzle.nails.Length)
                 return;
             StableTime = IsConstructionStable(dropped, support, supported) ? StableTime + Time.fixedDeltaTime : 0;
-            if(StableTime >= 3f)
+            if (StableTime >= 3f)
                 Win();
         }
 
         public static bool IsConstructionStable(List<NailPiece> nails, Transform platform, HashSet<Rigidbody2D> connected)
         {
             connected.Clear();
-            for(int pass = 0; pass < nails.Count; pass++)
-                foreach(NailPiece nail in nails)
-                    if(!connected.Contains(nail.Body) && nail.TouchesSupport(platform, connected))
+            for (int pass = 0; pass < nails.Count; pass++)
+                foreach (NailPiece nail in nails)
+                    if (!connected.Contains(nail.Body) && nail.TouchesSupport(platform, connected))
                         connected.Add(nail.Body);
-            if(connected.Count != nails.Count)
+            if (connected.Count != nails.Count)
                 return false;
-            foreach(NailPiece nail in nails)
-                if(!nail.IsQuiet)
+            foreach (NailPiece nail in nails)
+                if (!nail.IsQuiet)
                     return false;
             return true;
         }
 
         void Win()
         {
-            if(!CompletedTasks[StageIndex])
+            if (!CompletedTasks[StageIndex])
             {
                 CompletedTasks[StageIndex] = true;
                 PlayerPrefs.SetInt("NailBalance.Completed." + StageIndex, 1);
@@ -203,7 +200,7 @@ namespace NailBalance
             State = Phase.Success;
             Time.timeScale = 0;
             resultDelay = 2f;
-            if(ui.successScore)
+            if (ui.successScore)
                 ui.successScore.text = "Конструкция устояла!";
             ui.nextButton.interactable = false;
             ui.Refresh();
@@ -220,11 +217,11 @@ namespace NailBalance
 
         public void Advance()
         {
-            if(State != Phase.Success || resultDelay > 0)
+            if (State != Phase.Success || resultDelay > 0)
                 return;
-            if(TaskIndex < 3)
+            if (TaskIndex < 3)
             { TaskIndex++; LoadTask(); return; }
-            if(LevelIndex == 0)
+            if (LevelIndex == 0)
             {
                 State = Phase.LevelComplete;
                 ui.levelScore.text = "4 задачи решены";
@@ -240,29 +237,13 @@ namespace NailBalance
 
         public void NextLevel()
         {
-            if(State != Phase.LevelComplete)
+            if (State != Phase.LevelComplete)
                 return;
             LevelIndex = 1;
             TaskIndex = 0;
             LoadTask();
         }
-        public void Retry() { if(State == Phase.Failure || State == Phase.Paused) LoadTask(); }
-        public void Pause()
-        {
-            if(State != Phase.Playing)
-                return;
-            State = Phase.Paused;
-            Time.timeScale = 0;
-            ui.Show(GameUI.ScreenKind.Pause);
-        }
-        public void Resume()
-        {
-            if(State != Phase.Paused)
-                return;
-            State = Phase.Playing;
-            Time.timeScale = 1;
-            ui.Show(GameUI.ScreenKind.Game);
-        }
+        public void Retry() { if (State == Phase.Failure) LoadTask(); }
         public void Home()
         {
             ClearBoard();
@@ -292,24 +273,27 @@ namespace NailBalance
         {
             PlayerPrefs.SetInt("NailBalance.TutorialSeen", 1);
             PlayerPrefs.Save();
-            if(tutorialFromMenu)
+            if (tutorialFromMenu)
                 Home();
             else
-            { State = Phase.Paused; Resume(); }
+            {
+                State = Phase.Playing;
+                Time.timeScale = 1;
+                ui.Show(GameUI.ScreenKind.Game);
+            }
         }
         void ClearBoard()
         {
-            foreach(NailPiece nail in dropped)
+            foreach (NailPiece nail in dropped)
             { nail.gameObject.SetActive(false); Destroy(nail.gameObject); }
             dropped.Clear();
-            if(HeldNail)
+            if (HeldNail)
             { HeldNail.gameObject.SetActive(false); Destroy(HeldNail.gameObject); }
-            if(support)
+            if (support)
             { support.gameObject.SetActive(false); Destroy(support.gameObject); }
             HeldNail = null;
             support = null;
         }
-        void OnApplicationPause(bool paused) { if(paused) Pause(); }
         void OnDestroy() => Time.timeScale = 1;
     }
 }
