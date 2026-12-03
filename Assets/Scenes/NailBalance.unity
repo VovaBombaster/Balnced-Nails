@@ -5622,6 +5622,7 @@ GameObject:
   - component: {fileID: 609064782}
   - component: {fileID: 609064784}
   - component: {fileID: 609064783}
+  - component: {fileID: 609064785}
   m_Layer: 0
   m_Name: LogoCrossNail
   m_TagString: Untagged
@@ -5686,6 +5687,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 609064781}
   m_CullTransparentMesh: 1
+--- !u!114 &609064785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 609064781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.54509807}
+  m_EffectDistance: {x: -1.45, y: 2.56}
+  m_UseGraphicAlpha: 1
 --- !u!1 &610667392
 GameObject:
   m_ObjectHideFlags: 0
@@ -6442,6 +6458,7 @@ GameObject:
   - component: {fileID: 692090321}
   - component: {fileID: 692090323}
   - component: {fileID: 692090322}
+  - component: {fileID: 692090324}
   m_Layer: 0
   m_Name: LogoNail0
   m_TagString: Untagged
@@ -6506,6 +6523,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 692090320}
   m_CullTransparentMesh: 1
+--- !u!114 &692090324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 692090320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.54509807}
+  m_EffectDistance: {x: -1.45, y: 2.56}
+  m_UseGraphicAlpha: 1
 --- !u!1 &693343609
 GameObject:
   m_ObjectHideFlags: 0
@@ -9598,6 +9630,7 @@ GameObject:
   - component: {fileID: 1165036643}
   - component: {fileID: 1165036645}
   - component: {fileID: 1165036644}
+  - component: {fileID: 1165036646}
   m_Layer: 0
   m_Name: LogoNail2
   m_TagString: Untagged
@@ -9662,6 +9695,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1165036642}
   m_CullTransparentMesh: 1
+--- !u!114 &1165036646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165036642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.54509807}
+  m_EffectDistance: {x: -1.45, y: 2.56}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1171599223
 GameObject:
   m_ObjectHideFlags: 0
@@ -11251,6 +11299,7 @@ GameObject:
   - component: {fileID: 1387425762}
   - component: {fileID: 1387425764}
   - component: {fileID: 1387425763}
+  - component: {fileID: 1387425765}
   m_Layer: 0
   m_Name: LogoNail1
   m_TagString: Untagged
@@ -11315,6 +11364,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1387425761}
   m_CullTransparentMesh: 1
+--- !u!114 &1387425765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1387425761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.54509807}
+  m_EffectDistance: {x: -1.45, y: 2.56}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1395994341
 GameObject:
   m_ObjectHideFlags: 0
