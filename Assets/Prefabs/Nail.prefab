@@ -170,17 +170,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.004911244, y: 0.011464562}
+  m_Offset: {x: -0.008145839, y: 0.02139131}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 0.27184466}
+    oldSize: {x: 2.06, y: 0.56}
     newSize: {x: 2.6, y: 0.6}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8193847, y: 0.10730586}
+  m_Size: {x: 1.6764691, y: 0.19602643}
   m_EdgeRadius: 0
 --- !u!61 &2243174165690553455
 BoxCollider2D:
@@ -216,17 +216,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.45691717, y: 0.0052591115}
+  m_Offset: {x: -0.93051255, y: 0.008493632}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 0.27184466}
+    oldSize: {x: 2.06, y: 0.56}
     newSize: {x: 2.6, y: 0.6}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.08250067, y: 0.26685295}
+  m_Size: {x: 0.16514796, y: 0.5353249}
   m_EdgeRadius: 0
 --- !u!60 &8378962107209468360
 PolygonCollider2D:
@@ -262,11 +262,11 @@ PolygonCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.46, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 0.27184466}
+    oldSize: {x: 2.06, y: 0.56}
     newSize: {x: 2.6, y: 0.6}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -274,7 +274,7 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.4045311, y: -0.039007556}
-      - {x: 0.40329653, y: 0.06406229}
-      - {x: 0.50639755, y: 0.005468893}
+    - - {x: 0.35881075, y: -0.068725824}
+      - {x: 0.359862, y: 0.12121259}
+      - {x: 0.581836, y: 0.007754977}
   m_UseDelaunayMesh: 1
