@@ -285,12 +285,21 @@ namespace NailBalance
         void ClearBoard()
         {
             foreach (NailPiece nail in dropped)
-            { nail.gameObject.SetActive(false); Destroy(nail.gameObject); }
+            {
+                nail.gameObject.SetActive(false);
+                Destroy(nail.gameObject);
+            }
             dropped.Clear();
             if (HeldNail)
-            { HeldNail.gameObject.SetActive(false); Destroy(HeldNail.gameObject); }
+            {
+                HeldNail.gameObject.SetActive(false);
+                Destroy(HeldNail.gameObject);
+            }
             if (support)
-            { support.gameObject.SetActive(false); Destroy(support.gameObject); }
+            {
+                support.gameObject.SetActive(false);
+                Destroy(support.gameObject);
+            }
             HeldNail = null;
             support = null;
         }
