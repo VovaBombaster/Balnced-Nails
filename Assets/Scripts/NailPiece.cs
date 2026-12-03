@@ -29,7 +29,6 @@ namespace NailBalance
             Body.WakeUp();
         }
 
-        // A supported nail must touch the platform, or another supported nail.
         public bool TouchesSupport(Transform support, HashSet<Rigidbody2D> supported)
         {
             int count = Body.GetContacts(contacts);

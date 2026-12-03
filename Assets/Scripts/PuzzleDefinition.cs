@@ -20,7 +20,7 @@ namespace NailBalance
         [Min(0.5f)] public float supportWidth = 3f;
         [Min(10f)] public float timeLimit = 45f;
         public NailSettings[] nails;
-        public Color background = new Color(0.93f, 0.96f, 0.95f);
+        public Color background = new Color(1f, 1f, 1f);
         public Color supportColor = new Color(0.18f, 0.58f, 0.56f);
     }
 }

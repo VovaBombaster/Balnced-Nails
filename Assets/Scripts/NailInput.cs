@@ -47,7 +47,9 @@ namespace NailBalance
             Vector3 world = World(position);
             Vector3 local = game.HeldNail.transform.InverseTransformPoint(world);
             beganOnNail = Mathf.Abs(local.x) < 1.5f && Mathf.Abs(local.y) < 0.4f;
-            offset = beganOnNail ? game.HeldNail.transform.position.x - world.x : 0;
+            offset = beganOnNail
+                ? game.HeldNail.transform.position.x - world.x
+                : 0;
             start = previous = position;
             maxDistance = downwardTravel = 0;
             dragging = true;

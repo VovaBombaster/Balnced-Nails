@@ -52,8 +52,8 @@ namespace NailBalance
         public bool CanControl => State == Phase.Playing && HeldNail;
         public Transform Support => support;
 
-        readonly List<NailPiece> dropped = new List<NailPiece>();
-        readonly HashSet<Rigidbody2D> supported = new HashSet<Rigidbody2D>();
+        readonly List<NailPiece> dropped = new();
+        readonly HashSet<Rigidbody2D> supported = new();
         Transform support;
         float spawnDelay;
 
