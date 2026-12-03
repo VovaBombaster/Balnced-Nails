@@ -55,7 +55,7 @@ namespace NailBalance
         readonly List<NailPiece> dropped = new List<NailPiece>();
         readonly HashSet<Rigidbody2D> supported = new HashSet<Rigidbody2D>();
         Transform support;
-        float spawnDelay, resultDelay;
+        float spawnDelay;
 
         void Start()
         {
@@ -142,12 +142,7 @@ namespace NailBalance
 
         void Update()
         {
-            if (State == Phase.Success)
-            {
-                resultDelay -= Time.unscaledDeltaTime;
-                ui.nextButton.interactable = resultDelay <= 0;
-                return;
-            }
+            if (State == Phase.Success) return;
 
             if (State != Phase.Playing) return;
 
@@ -202,9 +197,8 @@ namespace NailBalance
 
             State = Phase.Success;
             Time.timeScale = 0;
-            resultDelay = 2f;
             if (ui.successScore) ui.successScore.text = "Конструкция устояла!";
-            ui.nextButton.interactable = false;
+            ui.nextButton.interactable = true; // чтобы больше не мискликнуть
             ui.Refresh();
             ui.Show(GameUI.ScreenKind.Success);
         }
@@ -219,7 +213,7 @@ namespace NailBalance
 
         public void Advance()
         {
-            if (State != Phase.Success || resultDelay > 0) return;
+            if (State != Phase.Success) return;
             if (TaskIndex < 3)
             {
                 TaskIndex++;

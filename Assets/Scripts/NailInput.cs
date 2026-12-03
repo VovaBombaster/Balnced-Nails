@@ -41,6 +41,7 @@ namespace NailBalance
             if (pointer == null) return;
             Vector2 position = pointer.position.ReadValue();
             uiHits.Clear();
+            // Проверка на элементы интерфейса под пальцем
             EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = position }, uiHits);
             if (uiHits.Count > 0) return;
             Vector3 world = World(position);

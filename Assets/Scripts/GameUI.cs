@@ -41,7 +41,9 @@ namespace NailBalance
             nailsLabel.text = (puzzle.nails.Length - game.DroppedCount).ToString();
             stabilityFill.fillAmount = game.StableTime / 3f;
             statusLabel.text = game.DroppedCount == puzzle.nails.Length
-                ? (game.StableTime > 0 ? $"Держится!  {game.StableTime:0.0} / 3 с" : "Ждём равновесия…")
+                ? (game.StableTime > 0
+                    ? $"Держится!  {game.StableTime:0.0} / 3 с"
+                    : "Ждём равновесия…")
                 : "";
 
             bool canControl = game.CanControl;
@@ -49,7 +51,7 @@ namespace NailBalance
 
             float angle = game.HeldNail ? Mathf.DeltaAngle(0, game.HeldNail.transform.eulerAngles.z) : 0;
             angleSlider.SetValueWithoutNotify(angle);
-            angleLabel.text = $"ТОЧНЫЙ УГОЛ   {Mathf.RoundToInt(angle)}°";
+            angleLabel.text = $"УГОЛ   {Mathf.RoundToInt(angle)}°";
         }
 
         public void ChangeAngle(float angle) => game.SetAngle(angle);
