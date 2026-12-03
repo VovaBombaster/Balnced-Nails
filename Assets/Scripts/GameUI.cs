@@ -5,21 +5,18 @@ namespace NailBalance
 {
     public class GameUI : MonoBehaviour
     {
-        public enum ScreenKind { Menu, LevelSelect, Game, Tutorial, Failure, Success, LevelComplete, Complete }
+        public enum ScreenKind { Menu, Game, Failure, Success, LevelComplete, Complete }
+
         [Header("Saved screen objects")]
-        public GameObject menu, hud, tutorial, pause, failure, success, levelComplete, complete;
-        public GameObject levelSelect;
-        public Text menuScore;
-        public Button[] taskButtons;
-        public Text[] taskButtonLabels;
-        public Text[] levelScoreLabels;
+        public GameObject menu, hud, failure, success, levelComplete, complete;
         public Button nextButton;
+
         [Header("Game HUD")]
-        public Text levelLabel, taskLabel, nailsLabel, timeLabel, scoreLabel, statusLabel, angleLabel;
+        public Text levelLabel, taskLabel, nailsLabel, statusLabel, angleLabel;
         public Slider angleSlider;
-        public Button rotateButton, dropButton;
+        public Button dropButton;
         public Image stabilityFill;
-        public Image[] taskDots;
+
         [Header("Results")]
         public Text failureReason, successScore, levelScore, finalScore;
         public GameController game;
@@ -27,11 +24,7 @@ namespace NailBalance
         public void Show(ScreenKind screen)
         {
             menu.SetActive(screen == ScreenKind.Menu);
-            hud.SetActive(screen != ScreenKind.Menu && screen != ScreenKind.LevelSelect);
-            levelSelect.SetActive(screen == ScreenKind.LevelSelect);
-            tutorial.SetActive(screen == ScreenKind.Tutorial);
-            if (pause)
-                pause.SetActive(false);
+            hud.SetActive(screen != ScreenKind.Menu);
             failure.SetActive(screen == ScreenKind.Failure);
             success.SetActive(screen == ScreenKind.Success);
             levelComplete.SetActive(screen == ScreenKind.LevelComplete);
@@ -41,38 +34,24 @@ namespace NailBalance
         public void Refresh()
         {
             PuzzleDefinition puzzle = game.CurrentPuzzle;
-            if (!puzzle)
-                return;
+            if (!puzzle) return;
+
             levelLabel.text = $"УРОВЕНЬ {game.LevelIndex + 1}";
             taskLabel.text = $"Задача {game.TaskIndex + 1} / 4";
             nailsLabel.text = (puzzle.nails.Length - game.DroppedCount).ToString();
             stabilityFill.fillAmount = game.StableTime / 3f;
             statusLabel.text = game.DroppedCount == puzzle.nails.Length
                 ? (game.StableTime > 0 ? $"Держится!  {game.StableTime:0.0} / 3 с" : "Ждём равновесия…")
-                : puzzle.hint;
-            for (int i = 0; i < taskDots.Length; i++)
-                taskDots[i].color = i <= game.TaskIndex ? puzzle.supportColor : new Color(0.80f, 0.84f, 0.85f);
+                : "";
+
             bool canControl = game.CanControl;
             angleSlider.interactable = dropButton.interactable = canControl;
-            if (rotateButton)
-                rotateButton.interactable = canControl;
+
             float angle = game.HeldNail ? Mathf.DeltaAngle(0, game.HeldNail.transform.eulerAngles.z) : 0;
             angleSlider.SetValueWithoutNotify(angle);
             angleLabel.text = $"ТОЧНЫЙ УГОЛ   {Mathf.RoundToInt(angle)}°";
         }
 
         public void ChangeAngle(float angle) => game.SetAngle(angle);
-
-        public void RefreshProgress()
-        {
-            for (int i = 0; i < taskButtons.Length; i++)
-            {
-                bool completed = game.CompletedTasks[i];
-                taskButtons[i].interactable = i <= game.NextTask;
-                taskButtons[i].image.color = completed ? new Color(0.67f, 0.83f, 0.57f)
-                    : i == game.NextTask ? new Color(0.98f, 0.89f, 0.56f) : new Color(0.88f, 0.88f, 0.86f);
-                taskButtonLabels[i].text = $"Задача {i % 4 + 1}\n" + (completed ? "Пройдено" : i == game.NextTask ? "Играть" : "Закрыто");
-            }
-        }
     }
 }

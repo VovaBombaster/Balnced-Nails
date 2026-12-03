@@ -434,48 +434,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NailBalance.GameUI
   menu: {fileID: 361633918}
   hud: {fileID: 396358507}
-  tutorial: {fileID: 1731697059}
-  pause: {fileID: 1972288524}
   failure: {fileID: 507742732}
   success: {fileID: 900251152}
   levelComplete: {fileID: 1227579406}
   complete: {fileID: 762891227}
-  levelSelect: {fileID: 446053067}
-  menuScore: {fileID: 0}
-  taskButtons:
-  - {fileID: 1441212840}
-  - {fileID: 47250387}
-  - {fileID: 297811015}
-  - {fileID: 2141880224}
-  - {fileID: 1868645220}
-  - {fileID: 574653956}
-  - {fileID: 296578852}
-  - {fileID: 815692013}
-  taskButtonLabels:
-  - {fileID: 1171599226}
-  - {fileID: 782896938}
-  - {fileID: 1320238712}
-  - {fileID: 439659580}
-  - {fileID: 357434241}
-  - {fileID: 1641740311}
-  - {fileID: 643967861}
-  - {fileID: 1662149311}
-  levelScoreLabels:
-  - {fileID: 0}
-  - {fileID: 0}
   nextButton: {fileID: 984315242}
   levelLabel: {fileID: 726683955}
   taskLabel: {fileID: 1172932414}
   nailsLabel: {fileID: 769372097}
-  timeLabel: {fileID: 0}
-  scoreLabel: {fileID: 0}
   statusLabel: {fileID: 1375163470}
   angleLabel: {fileID: 395604181}
   angleSlider: {fileID: 223188479}
-  rotateButton: {fileID: 0}
   dropButton: {fileID: 2059710710}
   stabilityFill: {fileID: 1464819949}
-  taskDots: []
   failureReason: {fileID: 718259548}
   successScore: {fileID: 0}
   levelScore: {fileID: 277785557}
@@ -4052,7 +4023,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &361633919
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4398,7 +4369,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &396358508
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10526,8 +10497,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1384296495}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 52, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -15304,7 +15275,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2071298661
 RectTransform:
   m_ObjectHideFlags: 0
@@ -15526,7 +15497,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2126832743
 RectTransform:
   m_ObjectHideFlags: 0

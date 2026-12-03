@@ -11,39 +11,51 @@ namespace NailBalance
             public string title;
             public PuzzleDefinition[] tasks;
         }
-        public enum Phase { Menu, LevelSelect, Playing, Tutorial, Success, Failure, LevelComplete, Complete }
+
+        public enum Phase { Menu, Playing, Success, Failure, LevelComplete, Complete }
+
         [Header("Two levels, four tasks each")]
         public Level[] levels;
+
         [Header("Scene and prefab references")]
         public NailPiece nailPrefab;
         public Transform playfield, supportPoint, spawnPoint;
         public Transform pedestal;
         public Camera gameCamera;
         public GameUI ui;
+
         [Header("Physics rules")]
         public float fallLine = -4.6f;
         public float horizontalLimit = 3.1f;
         public float nextNailDelay = 0.65f;
+
         public Phase State { get; private set; }
         public int LevelIndex { get; private set; }
         public int TaskIndex { get; private set; }
         public int StageIndex => LevelIndex * 4 + TaskIndex;
         public bool[] CompletedTasks { get; private set; } = new bool[8];
+
         public int NextTask
         {
-            get { for (int i = 0; i < CompletedTasks.Length; i++) if (!CompletedTasks[i]) return i; return 8; }
+            get
+            {
+                for (int i = 0; i < CompletedTasks.Length; i++)
+                    if (!CompletedTasks[i]) return i;
+                return 8;
+            }
         }
+
         public int DroppedCount => dropped.Count;
         public float StableTime { get; private set; }
         public NailPiece HeldNail { get; private set; }
         public PuzzleDefinition CurrentPuzzle => levels[LevelIndex].tasks[TaskIndex];
         public bool CanControl => State == Phase.Playing && HeldNail;
         public Transform Support => support;
+
         readonly List<NailPiece> dropped = new List<NailPiece>();
         readonly HashSet<Rigidbody2D> supported = new HashSet<Rigidbody2D>();
         Transform support;
         float spawnDelay, resultDelay;
-        bool tutorialFromMenu;
 
         void Start()
         {
@@ -54,7 +66,10 @@ namespace NailBalance
 
         public void StartGame()
         {
-            SelectTask(NextTask < 8 ? NextTask : 0);
+            int start = NextTask < 8 ? NextTask : 0;
+            LevelIndex = start / 4;
+            TaskIndex = start % 4;
+            LoadTask();
         }
 
         public void LoadProgress()
@@ -63,41 +78,22 @@ namespace NailBalance
                 CompletedTasks[i] = PlayerPrefs.GetInt("NailBalance.Completed." + i, 0) == 1;
         }
 
-        public void SelectTask(int index)
-        {
-            if (index < 0 || index >= 8 || index > NextTask)
-                return;
-            LevelIndex = index / 4;
-            TaskIndex = index % 4;
-            LoadTask();
-            if (PlayerPrefs.GetInt("NailBalance.TutorialSeen", 0) == 0)
-                OpenTutorial();
-        }
-
-        public void OpenLevels()
-        {
-            ClearBoard();
-            playfield.gameObject.SetActive(false);
-            State = Phase.LevelSelect;
-            Time.timeScale = 1;
-            ui.RefreshProgress();
-            ui.Show(GameUI.ScreenKind.LevelSelect);
-        }
-
         void LoadTask()
         {
             ClearBoard();
             playfield.gameObject.SetActive(true);
             PuzzleDefinition puzzle = CurrentPuzzle;
+
             float top = supportPoint.position.y + puzzle.pedestalTop;
             pedestal.localPosition = new Vector3(0, (top - 4f) * 0.5f, 0);
             pedestal.localScale = new Vector3(0.28f, top + 4f, 1);
+
             gameCamera.backgroundColor = puzzle.background;
             support = Instantiate(puzzle.supportPrefab, supportPoint.position, Quaternion.identity, playfield).transform;
             support.localScale = new Vector3(puzzle.supportWidth, 1, 1);
             foreach (SpriteRenderer sprite in support.GetComponentsInChildren<SpriteRenderer>())
-                if (sprite.gameObject.name != "Pivot")
-                    sprite.color = puzzle.supportColor;
+                if (sprite.gameObject.name != "Pivot") sprite.color = puzzle.supportColor;
+
             StableTime = spawnDelay = 0;
             State = Phase.Playing;
             Time.timeScale = 1;
@@ -114,8 +110,7 @@ namespace NailBalance
 
         public void MoveNail(float x)
         {
-            if (!CanControl)
-                return;
+            if (!CanControl) return;
             float visibleLimit = gameCamera.orthographicSize * gameCamera.aspect - 1.6f;
             float limit = Mathf.Min(horizontalLimit, Mathf.Max(0.5f, visibleLimit));
             Vector3 position = HeldNail.transform.position;
@@ -128,7 +123,12 @@ namespace NailBalance
             if (CanControl)
                 HeldNail.transform.rotation = Quaternion.Euler(0, 0, angle);
         }
-        public void RotateNail() { if (CanControl) SetAngle(HeldNail.transform.eulerAngles.z + 90); }
+
+        public void RotateNail()
+        {
+            if (CanControl)
+                SetAngle(HeldNail.transform.eulerAngles.z + 90);
+        }
 
         public void DropNail()
         {
@@ -148,20 +148,22 @@ namespace NailBalance
                 ui.nextButton.interactable = resultDelay <= 0;
                 return;
             }
-            if (State != Phase.Playing)
-                return;
+
+            if (State != Phase.Playing) return;
+
             foreach (NailPiece nail in dropped)
                 if (nail.transform.position.y < fallLine)
                 {
                     Lose("Гвоздь упал с опоры.");
                     return;
                 }
+
             if (!HeldNail && dropped.Count < CurrentPuzzle.nails.Length)
             {
                 spawnDelay -= Time.deltaTime;
-                if (spawnDelay <= 0)
-                    SpawnNail();
+                if (spawnDelay <= 0) SpawnNail();
             }
+
             ui.Refresh();
         }
 
@@ -169,9 +171,10 @@ namespace NailBalance
         {
             if (State != Phase.Playing || dropped.Count != CurrentPuzzle.nails.Length)
                 return;
-            StableTime = IsConstructionStable(dropped, support, supported) ? StableTime + Time.fixedDeltaTime : 0;
-            if (StableTime >= 3f)
-                Win();
+            StableTime = IsConstructionStable(dropped, support, supported)
+                ? StableTime + Time.fixedDeltaTime
+                : 0;
+            if (StableTime >= 3f) Win();
         }
 
         public static bool IsConstructionStable(List<NailPiece> nails, Transform platform, HashSet<Rigidbody2D> connected)
@@ -181,11 +184,10 @@ namespace NailBalance
                 foreach (NailPiece nail in nails)
                     if (!connected.Contains(nail.Body) && nail.TouchesSupport(platform, connected))
                         connected.Add(nail.Body);
-            if (connected.Count != nails.Count)
-                return false;
+
+            if (connected.Count != nails.Count) return false;
             foreach (NailPiece nail in nails)
-                if (!nail.IsQuiet)
-                    return false;
+                if (!nail.IsQuiet) return false;
             return true;
         }
 
@@ -197,11 +199,11 @@ namespace NailBalance
                 PlayerPrefs.SetInt("NailBalance.Completed." + StageIndex, 1);
                 PlayerPrefs.Save();
             }
+
             State = Phase.Success;
             Time.timeScale = 0;
             resultDelay = 2f;
-            if (ui.successScore)
-                ui.successScore.text = "Конструкция устояла!";
+            if (ui.successScore) ui.successScore.text = "Конструкция устояла!";
             ui.nextButton.interactable = false;
             ui.Refresh();
             ui.Show(GameUI.ScreenKind.Success);
@@ -217,33 +219,41 @@ namespace NailBalance
 
         public void Advance()
         {
-            if (State != Phase.Success || resultDelay > 0)
-                return;
+            if (State != Phase.Success || resultDelay > 0) return;
             if (TaskIndex < 3)
-            { TaskIndex++; LoadTask(); return; }
+            {
+                TaskIndex++;
+                LoadTask();
+                return;
+            }
+
             if (LevelIndex == 0)
             {
                 State = Phase.LevelComplete;
-                ui.levelScore.text = "4 задачи решены";
+                if (ui.levelScore) ui.levelScore.text = "4 задачи решены";
                 ui.Show(GameUI.ScreenKind.LevelComplete);
             }
             else
             {
                 State = Phase.Complete;
-                ui.finalScore.text = "8 задач · 2 уровня";
+                if (ui.finalScore) ui.finalScore.text = "Все 8 задач пройдены";
                 ui.Show(GameUI.ScreenKind.Complete);
             }
         }
 
         public void NextLevel()
         {
-            if (State != Phase.LevelComplete)
-                return;
+            if (State != Phase.LevelComplete) return;
             LevelIndex = 1;
             TaskIndex = 0;
             LoadTask();
         }
-        public void Retry() { if (State == Phase.Failure) LoadTask(); }
+
+        public void Retry()
+        {
+            if (State == Phase.Failure) LoadTask();
+        }
+
         public void Home()
         {
             ClearBoard();
@@ -252,8 +262,8 @@ namespace NailBalance
             playfield.gameObject.SetActive(false);
             gameCamera.backgroundColor = levels[0].tasks[0].background;
             ui.Show(GameUI.ScreenKind.Menu);
-            ui.RefreshProgress();
         }
+
         public void QuitGame()
         {
             PlayerPrefs.Save();
@@ -262,26 +272,7 @@ namespace NailBalance
             UnityEditor.EditorApplication.isPlaying = false;
 #endif
         }
-        public void OpenTutorial()
-        {
-            tutorialFromMenu = State == Phase.Menu;
-            State = Phase.Tutorial;
-            Time.timeScale = 0;
-            ui.Show(GameUI.ScreenKind.Tutorial);
-        }
-        public void CloseTutorial()
-        {
-            PlayerPrefs.SetInt("NailBalance.TutorialSeen", 1);
-            PlayerPrefs.Save();
-            if (tutorialFromMenu)
-                Home();
-            else
-            {
-                State = Phase.Playing;
-                Time.timeScale = 1;
-                ui.Show(GameUI.ScreenKind.Game);
-            }
-        }
+
         void ClearBoard()
         {
             foreach (NailPiece nail in dropped)
@@ -290,6 +281,7 @@ namespace NailBalance
                 Destroy(nail.gameObject);
             }
             dropped.Clear();
+
             if (HeldNail)
             {
                 HeldNail.gameObject.SetActive(false);
@@ -303,6 +295,7 @@ namespace NailBalance
             HeldNail = null;
             support = null;
         }
+
         void OnDestroy() => Time.timeScale = 1;
     }
 }
