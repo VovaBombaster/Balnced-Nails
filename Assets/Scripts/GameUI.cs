@@ -36,7 +36,7 @@ namespace NailBalance
             PuzzleDefinition puzzle = game.CurrentPuzzle;
             if (!puzzle) return;
 
-            levelLabel.text = $"УРОВЕНЬ {game.LevelIndex + 1}";
+            levelLabel.text = $"{game.LevelIndex + 1}";
             taskLabel.text = $"Задача {game.TaskIndex + 1} / 4";
             nailsLabel.text = (puzzle.nails.Length - game.DroppedCount).ToString();
             stabilityFill.fillAmount = game.StableTime / 3f;
