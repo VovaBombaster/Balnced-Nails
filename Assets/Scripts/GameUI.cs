@@ -79,7 +79,7 @@ namespace NailBalance
 
             float angle = game.HeldNail ? Mathf.DeltaAngle(0, game.HeldNail.transform.eulerAngles.z) : 0;
             angleSlider.SetValueWithoutNotify(angle);
-            angleLabel.text = $"УГОЛ   {Mathf.RoundToInt(angle)}°";
+            angleLabel.text = $"Угол   {Mathf.RoundToInt(angle)}°";
         }
 
         public void ChangeAngle(float angle) => game.SetAngle(angle);
