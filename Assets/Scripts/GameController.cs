@@ -12,7 +12,7 @@ namespace NailBalance
             public PuzzleDefinition[] tasks;
         }
 
-        public enum Phase { Menu, Playing, Success, Failure, LevelComplete, Complete }
+        public enum Phase { Menu, LevelSelect, Playing, Success, Failure, LevelComplete, Complete }
 
         [Header("Two levels, four tasks each")]
         public Level[] levels;
@@ -70,6 +70,23 @@ namespace NailBalance
             LevelIndex = start / 4;
             TaskIndex = start % 4;
             LoadTask();
+        }
+
+        public void SelectTask(int index)
+        {
+            if (index < 0 || index >= 8 || index > NextTask) return;
+            LevelIndex = index / 4;
+            TaskIndex = index % 4;
+            LoadTask();
+        }
+
+        public void OpenLevels()
+        {
+            ClearBoard();
+            playfield.gameObject.SetActive(false);
+            State = Phase.LevelSelect;
+            Time.timeScale = 1;
+            ui.Show(GameUI.ScreenKind.LevelSelect);
         }
 
         public void LoadProgress()
@@ -198,7 +215,6 @@ namespace NailBalance
             State = Phase.Success;
             Time.timeScale = 0;
             if (ui.successScore) ui.successScore.text = "Конструкция устояла!";
-            ui.nextButton.interactable = true; // чтобы больше не мискликнуть
             ui.Refresh();
             ui.Show(GameUI.ScreenKind.Success);
         }
@@ -247,6 +263,7 @@ namespace NailBalance
         {
             if (State == Phase.Failure) LoadTask();
         }
+
 
         public void Home()
         {

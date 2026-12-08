@@ -5,11 +5,16 @@ namespace NailBalance
 {
     public class GameUI : MonoBehaviour
     {
-        public enum ScreenKind { Menu, Game, Failure, Success, LevelComplete, Complete }
+        public enum ScreenKind { Menu, LevelSelect, Game, Failure, Success, LevelComplete, Complete }
 
         [Header("Saved screen objects")]
-        public GameObject menu, hud, failure, success, levelComplete, complete;
-        public Button nextButton;
+        public GameObject menu, levelSelect, hud, failure, success, levelComplete, complete;
+        public Button[] taskButtons;
+
+        [Header("Level Select Colors")]
+        public Color completedColor = new Color(0.45f, 0.80f, 0.45f);
+        public Color availableColor = new Color(0.98f, 0.82f, 0.30f);
+        public Color lockedColor = new Color(0.65f, 0.65f, 0.65f);
 
         [Header("Game HUD")]
         public Text levelLabel, taskLabel, nailsLabel, statusLabel, angleLabel;
@@ -24,11 +29,34 @@ namespace NailBalance
         public void Show(ScreenKind screen)
         {
             menu.SetActive(screen == ScreenKind.Menu);
-            hud.SetActive(screen != ScreenKind.Menu);
+            if (levelSelect) levelSelect.SetActive(screen == ScreenKind.LevelSelect);
+            hud.SetActive(screen != ScreenKind.Menu && screen != ScreenKind.LevelSelect);
             failure.SetActive(screen == ScreenKind.Failure);
             success.SetActive(screen == ScreenKind.Success);
             levelComplete.SetActive(screen == ScreenKind.LevelComplete);
             complete.SetActive(screen == ScreenKind.Complete);
+
+            if (screen == ScreenKind.LevelSelect)
+                RefreshLevelSelect();
+        }
+
+        public void RefreshLevelSelect()
+        {
+            if (taskButtons == null) return;
+            for (int i = 0; i < taskButtons.Length; i++)
+            {
+                bool completed = game.CompletedTasks[i];
+                bool unlocked = i <= game.NextTask;
+
+                taskButtons[i].interactable = unlocked;
+
+                if (completed)
+                    taskButtons[i].image.color = completedColor;
+                else if (unlocked)
+                    taskButtons[i].image.color = availableColor;
+                else
+                    taskButtons[i].image.color = lockedColor;
+            }
         }
 
         public void Refresh()
