@@ -102,8 +102,7 @@ namespace NailBalance
             PuzzleDefinition puzzle = CurrentPuzzle;
 
             float top = supportPoint.position.y + puzzle.pedestalTop;
-            pedestal.localPosition = new Vector3(0, (top - 4f) * 0.5f, 0);
-            pedestal.localScale = new Vector3(0.28f, top + 4f, 1);
+            // pedestal.localPosition = new Vector3(0, 0, 0);
 
             gameCamera.backgroundColor = puzzle.background;
             support = Instantiate(puzzle.supportPrefab, supportPoint.position, Quaternion.identity, playfield).transform;

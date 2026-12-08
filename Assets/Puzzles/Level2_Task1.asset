@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NailBalance.PuzzleDefinition
   title: "\u041D\u0430 \u0440\u0430\u0437\u0432\u0438\u043B\u043A\u0435"
   hint: "\u0420\u0430\u0437\u043C\u0435\u0441\u0442\u0438 \u0433\u0432\u043E\u0437\u0434\u0438 \u043C\u0435\u0436\u0434\u0443 \u0432\u0435\u0442\u0432\u044F\u043C\u0438 Y"
-  supportPrefab: {fileID: 395868883139413606, guid: 531b8a508db4d2841837fa01279c6c43, type: 3}
+  supportPrefab: {fileID: 558826657451624345, guid: 492585a9d13d3a144acf74c9e9b35cd0, type: 3}
   pedestalTop: -0.47
-  supportWidth: 3.6
+  supportWidth: 2
   timeLimit: 55
   nails:
   - length: 1
@@ -32,4 +32,4 @@ MonoBehaviour:
     mass: 1
     initialAngle: -45
   background: {r: 0.94509804, g: 0.93333334, b: 0.9647059, a: 1}
-  supportColor: {r: 0.52156866, g: 0.39607844, b: 0.69411767, a: 1}
+  supportColor: {r: 1, g: 1, b: 1, a: 1}
