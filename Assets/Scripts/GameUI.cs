@@ -29,7 +29,7 @@ namespace NailBalance
 
         public void Show(ScreenKind screen)
         {
-            menu.SetActive(screen == ScreenKind.Menu);
+            menu.SetActive(screen == ScreenKind.Menu || screen == ScreenKind.Tutorial);
             if (levelSelect) levelSelect.SetActive(screen == ScreenKind.LevelSelect);
             hud.SetActive(
                 screen != ScreenKind.Menu &&
