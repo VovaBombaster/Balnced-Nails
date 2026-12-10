@@ -5,10 +5,10 @@ namespace NailBalance
 {
     public class GameUI : MonoBehaviour
     {
-        public enum ScreenKind { Menu, LevelSelect, Game, Failure, Success, LevelComplete, Complete }
+        public enum ScreenKind { Menu, LevelSelect, Game, Tutorial, Failure, Success, LevelComplete, Complete }
 
         [Header("Saved screen objects")]
-        public GameObject menu, levelSelect, hud, failure, success, levelComplete, complete;
+        public GameObject menu, levelSelect, hud, tutorial, failure, success, levelComplete, complete;
         public Button[] taskButtons;
 
         [Header("Level Select Colors")]
@@ -30,7 +30,11 @@ namespace NailBalance
         {
             menu.SetActive(screen == ScreenKind.Menu);
             if (levelSelect) levelSelect.SetActive(screen == ScreenKind.LevelSelect);
-            hud.SetActive(screen != ScreenKind.Menu && screen != ScreenKind.LevelSelect);
+            hud.SetActive(
+                screen != ScreenKind.Menu &&
+                screen != ScreenKind.LevelSelect &&
+                screen != ScreenKind.Tutorial);
+            if (tutorial) tutorial.SetActive(screen == ScreenKind.Tutorial);
             failure.SetActive(screen == ScreenKind.Failure);
             success.SetActive(screen == ScreenKind.Success);
             levelComplete.SetActive(screen == ScreenKind.LevelComplete);

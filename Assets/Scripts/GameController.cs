@@ -12,7 +12,7 @@ namespace NailBalance
             public PuzzleDefinition[] tasks;
         }
 
-        public enum Phase { Menu, LevelSelect, Playing, Success, Failure, LevelComplete, Complete }
+        public enum Phase { Menu, LevelSelect, Playing, Tutorial, Success, Failure, LevelComplete, Complete }
 
         [Header("Two levels, four tasks each")]
         public Level[] levels;
@@ -56,6 +56,7 @@ namespace NailBalance
         readonly HashSet<Rigidbody2D> supported = new();
         Transform support;
         float spawnDelay;
+        bool tutorialFromMenu;
 
         void Start()
         {
@@ -87,6 +88,18 @@ namespace NailBalance
             State = Phase.LevelSelect;
             Time.timeScale = 1;
             ui.Show(GameUI.ScreenKind.LevelSelect);
+        }
+
+        public void OpenTutorial()
+        {
+            State = Phase.Tutorial;
+            Time.timeScale = 0;
+            ui.Show(GameUI.ScreenKind.Tutorial);
+        }
+
+        public void CloseTutorial()
+        {
+            Home();
         }
 
         public void LoadProgress()
