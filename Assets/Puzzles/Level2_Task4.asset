@@ -34,5 +34,8 @@ MonoBehaviour:
   - length: 1.04
     mass: 1.15
     initialAngle: 90
+  - length: 1.04
+    mass: 1.15
+    initialAngle: 90
   background: {r: 0.94509804, g: 0.93333334, b: 0.9647059, a: 1}
   supportColor: {r: 1, g: 1, b: 1, a: 1}

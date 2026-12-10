@@ -21,6 +21,7 @@ namespace NailBalance
         public Slider angleSlider;
         public Button dropButton;
         public Image stabilityFill;
+        public Image stabilityTrack;
 
         [Header("Results")]
         public Text failureReason, successScore, levelScore, finalScore;
@@ -71,7 +72,11 @@ namespace NailBalance
             levelLabel.text = $"{game.LevelIndex + 1}";
             taskLabel.text = $"Задача {game.TaskIndex + 1} / 4";
             nailsLabel.text = (puzzle.nails.Length - game.DroppedCount).ToString();
-            stabilityFill.fillAmount = game.StableTime / 3f;
+            bool isStabilizing = game.DroppedCount == puzzle.nails.Length && game.StableTime > 0f;
+            if (stabilityTrack)
+                stabilityTrack.gameObject.SetActive(isStabilizing);
+            if (stabilityFill)
+                stabilityFill.fillAmount = game.StableTime / 3f;
             statusLabel.text = game.DroppedCount == puzzle.nails.Length
                 ? (game.StableTime > 0
                     ? $"Держится!  {game.StableTime:0.0} / 3 с"
